@@ -110,7 +110,7 @@ SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;
 
 </details>
 
-Also check p1_diagram screenshot.
+Also check `p1_diagram` screenshot.
 
 ## 2. Fill Schema
 ### Authors
@@ -164,4 +164,41 @@ VALUES
 (2, 1, '2025-08-01', NULL);
 ```
 
-Also check p2_filled_schema screenshot.
+Also check `p2_filled_schema` screenshot.
+
+
+## 3. Joins
+### Pivot order details
+<details>
+<summary>SQL to query some data from all tables</summary>
+  
+```sql
+USE mydb;
+
+SELECT
+	orders.id as order_id,
+    orders.date as order_date,
+    customers.name as customer_name,
+    customers.country as customer_country,
+    CONCAT(employees.first_name, ' ', employees.last_name) as employee_name,
+    shippers.name as shipper_name,
+    shippers.phone as shipper_phone,
+    products.name as product_name,
+    products.price as product_price,
+    order_details.quantity as product_quantity,
+    suppliers.name as supplier_name,
+    suppliers.country as supplier_country,
+    categories.name as category_name
+FROM orders
+	INNER JOIN customers on customers.id = orders.customer_id
+    INNER JOIN employees on employees.employee_id = orders.employee_id
+    INNER JOIN shippers on shippers.id = orders.shipper_id
+    INNER JOIN order_details on order_details.order_id = orders.id
+    INNER JOIN products on products.id = order_details.product_id
+    INNER JOIN suppliers on suppliers.id = products.supplier_id
+    INNER JOIN categories on categories.id = products.category_id
+ORDER BY order_id
+```
+</details>
+
+See also `p3_join_query` screenshot
